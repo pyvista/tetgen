@@ -248,6 +248,16 @@ Software was originally created by Hang Si based on work published in
 `TetGen, a Delaunay-Based Quality Tetrahedral Mesh Generator
 <https://dl.acm.org/citation.cfm?doid=2629697>`__.
 
+**********
+ Citation
+**********
+
+If you use tetgen in your research, please cite it. A machine-readable
+``CITATION.cff`` file is provided in this repository, so you can use the
+"Cite this repository" button on GitHub to export the citation in BibTeX
+or APA format. Please also cite the underlying TetGen software as
+described in the Acknowledgments section above.
+
 *********
  License
 *********

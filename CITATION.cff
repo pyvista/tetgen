@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use tetgen in your research, please cite it using the metadata below."
+title: "tetgen"
+type: software
+authors:
+  - name: "PyVista Developers"
+    email: "info@pyvista.org"
+abstract: "Python interface to TetGen: generate tetrahedral meshes from 3D polyhedral domains"
+keywords:
+  - 3d
+  - mesh
+  - mesh-generation
+  - tetrahedral-meshing
+license: MIT
+version: "0.8.4"
+date-released: "2026-05-04"
+repository-code: "https://github.com/pyvista/tetgen"
+url: "https://tetgen.pyvista.org/"
