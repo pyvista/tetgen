@@ -11130,7 +11130,7 @@ void tetgenmesh::randomsample(point searchpt,triface *searchtet)
     }
   } else {
     // The mesh is non-convex. Do not use 'recenttet'.
-    searchdist = longest;
+    searchdist = longest * longest;
   }
 
   // Select "good" candidate using k random samples, taking the closest one.
@@ -11169,7 +11169,7 @@ void tetgenmesh::randomsample(point searchpt,triface *searchtet)
         dist = (searchpt[0] - torg[0]) * (searchpt[0] - torg[0]) +
                (searchpt[1] - torg[1]) * (searchpt[1] - torg[1]) +
                (searchpt[2] - torg[2]) * (searchpt[2] - torg[2]);
-        if (dist < searchdist) {
+        if ((searchtet->tet == NULL) || (dist < searchdist)) {
           searchtet->tet = tetptr;
           searchtet->ver = 11; // torg = org(t);
           searchdist = dist;

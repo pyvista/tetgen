@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 
 import numpy as np
+import pytest
 import pyvista as pv
 import tetgen
 
@@ -120,3 +121,36 @@ def test_mesh_resizing():
     assert resized_grid_direct.n_points > grid.n_points
 
     assert resized_grid_file == resized_grid_direct
+
+
+def test_mesh_resizing_large_radius():
+    """Verify large-domain background mesh interpolation does not segfault (issue #65)."""
+    sphere = pv.Sphere(theta_resolution=10, phi_resolution=10, radius=10.0)
+    tet_kwargs = dict(order=1, mindihedral=20, minratio=1.5)
+
+    bgmesh = generate_background_mesh(sphere, resolution=10, eps=1e-3)
+    bgmesh.point_data["target_size"] = np.full(bgmesh.n_points, 10.0)
+
+    resized_direct = mesh_resizing_with_pyvista_bgmesh(sphere, bgmesh, **tet_kwargs)
+    assert resized_direct.n_cells > 0
+
+    resized_file = mesh_resizing_with_bgmeshfilename(sphere, bgmesh, **tet_kwargs)
+    assert resized_file.n_cells > 0
+
+
+def test_bgmesh_non_unstructured_grid_raises():
+    """Raise a clear TypeError when a raw StructuredGrid is passed as bgmesh."""
+    sphere = pv.Sphere(theta_resolution=10, phi_resolution=10, radius=1.0)
+    xmin, xmax, ymin, ymax, zmin, zmax = sphere.bounds
+    gx, gy, gz = np.meshgrid(
+        np.linspace(xmin - 1e-3, xmax + 1e-3, 4),
+        np.linspace(ymin - 1e-3, ymax + 1e-3, 4),
+        np.linspace(zmin - 1e-3, zmax + 1e-3, 4),
+        indexing="ij",
+    )
+    raw_grid = pv.StructuredGrid(gx, gy, gz)
+    raw_grid.point_data["target_size"] = np.ones(raw_grid.n_points)
+
+    tet = tetgen.TetGen(sphere)
+    with pytest.raises(TypeError, match="UnstructuredGrid"):
+        tet.tetrahedralize(bgmesh=raw_grid)
