@@ -1304,6 +1304,14 @@ class TetGen:
 
         """
         import pyvista.core as pv
+        from pyvista.core.pointset import UnstructuredGrid
+
+        if not isinstance(mesh, UnstructuredGrid):
+            raise TypeError(
+                "Background mesh must be a `pyvista.UnstructuredGrid`, "
+                f"got `{type(mesh).__name__}`. "
+                "If passing a `StructuredGrid`, call `.triangulate()` first."
+            )
 
         if MTR_POINTDATA_KEY not in mesh.point_data:
             raise ValueError(
